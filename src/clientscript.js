@@ -1524,9 +1524,11 @@ function markActiveMenuItems() {
             item.classList.add('menu-active');
             
             // If the item is inside a details element, open it
-            const details = item.closest('details');
-            if (details) {
+            let details = item.closest('details');
+            // Open all ancestor <details> elements so the active item is visible
+            while (details) {
                 details.setAttribute('open', '');
+                details = details.parentElement?.closest('details');
             }
         } else {
             item.classList.remove('menu-active');
